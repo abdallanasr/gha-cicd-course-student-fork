@@ -3,26 +3,34 @@
 name: 02 CI Workflow
 
 on:
+  # Run automatically when app code, tests, or this workflow file changes.
   push:
     paths:
       - "app/**"
       - "tests/**"
       - ".github/workflows/02-ci.yml"
+
+  # Allow manual run
   workflow_dispatch:
 
 jobs:
   run-tests:
+    # The runner is the temporary machine that executes the steps below.
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      # ⏱️ Start timer
-      - name: Start timer
-        run: echo "START_TIME=$(date +%s)" >> $GITHUB_ENV
+      # ⏰ Show runner time (UTC)
+      - name: Show runner time (UTC)
+        run: date
 
-      # 📂 List repo files
+      # 🇪🇬 Show Cairo time
+      - name: Show Cairo time
+        run: TZ="Africa/Cairo" date
+
+      # 📂 List repository files
       - name: List repository files
         run: ls -la
 
@@ -36,11 +44,5 @@ jobs:
         run: python --version
 
       - name: Run tests
+        # This is the key verification step in the CI workflow.
         run: python -m unittest discover -s tests -v
-
-      # ⏱️ End timer
-      - name: End timer
-        run: |
-          END_TIME=$(date +%s)
-          DURATION=$((END_TIME - START_TIME))
-          echo "Total execution time: $DURATION seconds"
