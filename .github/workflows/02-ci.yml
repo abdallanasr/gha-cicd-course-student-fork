@@ -3,7 +3,6 @@
 name: 02 CI Workflow
 
 on:
-  # ⏰ Runs daily at 10:00 UTC (runner time)
   schedule:
     - cron: "18 10 * * *"
 
