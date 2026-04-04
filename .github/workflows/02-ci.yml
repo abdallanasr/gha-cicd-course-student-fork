@@ -9,8 +9,6 @@ on:
 
   workflow_dispatch:
 
-  # Allow manual run
-  workflow_dispatch:
 
 jobs:
   run-tests:
