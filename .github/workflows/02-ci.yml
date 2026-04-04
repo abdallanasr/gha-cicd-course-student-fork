@@ -3,12 +3,11 @@
 name: 02 CI Workflow
 
 on:
-  # Run automatically when app code, tests, or this workflow file changes.
-  push:
-    paths:
-      - "app/**"
-      - "tests/**"
-      - ".github/workflows/02-ci.yml"
+  # ⏰ Runs daily at 10:00 UTC (runner time)
+  schedule:
+    - cron: "23 10 * * *"
+
+  workflow_dispatch:
 
   # Allow manual run
   workflow_dispatch:
